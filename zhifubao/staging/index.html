@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ol {
+            list-style: none;
+            padding-left: 0;
+            margin-left: 0;
+        }
+
+        li {
+            margin-left: 0;
+            padding-left: 0;
+        }
+        .divider {
+            opacity: 0;
+        }
+        h1, h2, p {
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 主标题 -->
+    <h1><span class="island_name"></span>地址发布中心</h1>
+
+    <!-- 重要提醒区域 -->
+    <div class="alert">
+        <p>重要提醒 ✨手机截屏／加入书签／加入主屏✨ 收藏此页面，不怕迷路！</p>
+    </div>
+    <div class="divider">----</div>
+
+    <!-- 前往链接区域 -->
+    <div class="navigation">
+        <p>前往 💟 <span class="island_name"></span> ↓↓↓↓↓</p>
+        <p><a href="#" class="island_link" data-set="1"></a></p>
+    </div>
+    <div class="divider">----</div>
+
+    <!-- 收藏区域标题 -->
+    <h2>------------收藏 <span class="island_name"></span> 发布页地址---------------</h2>
+
+    <!-- 备选方案说明 -->
+    <p>无法开启请先以「科学上网」方式连线后再尝试</p>
+
+    <!-- 列表区域 -->
+    <ol>
+        <li>
+            <span>➊</span>
+            <a href="#" class="island_link" data-set="2"></a>
+            <span>(可能需要VPN)</span>
+        </li>
+        <li>
+            <span>➋</span>
+            <a href="#" class="island_link" data-set="3"></a>
+        </li>
+        <li>
+            <span>➌</span>
+            <a href="#" class="island_link" data-set="4"></a>
+            <span>(可能需要VPN)</span>
+        </li>
+        <li>
+            <span>➍</span>
+            <a href="#" class="island_link" data-set="5"></a>
+            <span>(可能需要VPN)</span>
+        </li>
+    </ol>
+    <div class="divider">----</div>
+
+    <!-- 提示区域 -->
+    <div class="tips">
+        <p>＊如果您怕还是找不到地址，请好哥们也帮您收藏起来。</p>
+        <p>＊使用电脑的用户，请按键盘上的CTRL+D进行收藏</p>
+        <p>＊苹果手机用户在浏览器点击（分享符号），然后添加到个人收藏或主屏幕。</p>
+        <p>＊安卓手机用户点击（︙），或者打开浏览器设置，添加到书签或主屏幕。</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('https://api.bitbucket.org/2.0/repositories/iforeverpages/config_json/src/staging/config.json');
+                const data = await response.json();
+
+                const config = data.find(item => item.island === '汁妇宝');
+                if (!config) {
+                    console.warn('no config found');
+                    return;
+                }
+
+                const islandNames = document.querySelectorAll('.island_name');
+                islandNames.forEach(el => {
+                    el.textContent = config.island;
+                });
+
+                for (let i = 1; i <= 5; i++) {
+                    const linkElement = document.querySelector(`.island_link[data-set="${i}"]`);
+                    if (linkElement) {
+                        const link = config.links[i - 1];
+                        if (link) {
+                            linkElement.href = link.url;
+                            linkElement.textContent = link.url;
+                            linkElement.parentElement.style.display = 'block';
+                        } else {
+                            linkElement.parentElement.style.display = 'none';
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('no config found: ', error);
+            }
+        });
+    </script>
+</body>
+</html>
